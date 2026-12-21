@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Плеер</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Музыка</h1>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="all">Все</button>
+    <button class="tab" data-tab="library">Библиотека</button>
+    <button class="tab" data-tab="recent">Недавние</button>
+    <button class="tab" data-tab="add">Добавить</button>
+  </nav>
+
+  <div class="search-wrap">
+    <input type="search" id="search" class="search" placeholder="Поиск по названию, исполнителю, альбому">
+  </div>
+
+  <main class="content">
+    <p id="status" class="status">Загрузка...</p>
+
+    <section id="recommendations" class="recs" hidden>
+      <h2 class="section-title">Похожее</h2>
+      <ul id="rec-list" class="track-list"></ul>
+    </section>
+
+    <section id="add-section" class="add-section" hidden>
+      <p class="add-hint">Файлы сохранятся в этом браузере. На других устройствах их не будет.</p>
+      <button id="add-btn" class="add-btn">Выбрать MP3</button>
+      <input type="file" id="add-input" accept="audio/*" multiple hidden>
+      <ul id="added-list" class="added-list"></ul>
+    </section>
+
+    <section id="library-section">
+      <ul id="track-list" class="track-list" hidden></ul>
+      <p id="empty-library" class="status" hidden></p>
+    </section>
+  </main>
+
+  <footer id="player" class="player" hidden>
+    <div class="now-playing">
+      <div id="cover" class="cover"></div>
+      <div class="meta">
+        <div id="np-title" class="np-title">—</div>
+        <div id="np-artist" class="np-artist">—</div>
+      </div>
+    </div>
+
+    <div class="progress-row">
+      <span id="time-current" class="time">0:00</span>
+      <input type="range" id="progress" class="progress" min="0" max="1000" value="0">
+      <span id="time-total" class="time">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button id="shuffle" class="ctrl ctrl-sm" aria-label="Перемешать">🔀</button>
+      <button id="prev" class="ctrl" aria-label="Назад">⏮</button>
+      <button id="play-pause" class="ctrl ctrl-main" aria-label="Играть">▶</button>
+      <button id="next" class="ctrl" aria-label="Вперёд">⏭</button>
+      <button id="repeat" class="ctrl ctrl-sm" aria-label="Повтор">🔁</button>
+    </div>
+
+    <div class="extra-row">
+      <button id="sleep-btn" class="extra-btn">Таймер сна</button>
+      <span id="sleep-info" class="sleep-info"></span>
+    </div>
+  </footer>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsmediatags@3.9.7/dist/jsmediatags.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
