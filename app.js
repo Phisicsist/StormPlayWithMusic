@@ -1,4 +1,4 @@
-const BASE = 'music/';
+const BASE = '';
 const audio = document.getElementById('audio');
 const statusEl = document.getElementById('status');
 const trackListEl = document.getElementById('track-list');
@@ -51,7 +51,6 @@ let searchDebounce = null;
 let userTracks = [];
 let userTracksMeta = [];
 
-// ---------- storage ----------
 function loadSet(key) {
   try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); }
   catch { return new Set(); }
@@ -63,7 +62,6 @@ function loadArray(key) {
 }
 function saveArray(key, arr) { localStorage.setItem(key, JSON.stringify(arr)); }
 
-// ---------- утилиты ----------
 function formatTime(sec) {
   if (!isFinite(sec)) return '0:00';
   const m = Math.floor(sec / 60);
@@ -78,7 +76,6 @@ function escapeHtml(s) {
 function trackKey(t) { return t.url; }
 function findTrackIndexByKey(key) { return tracks.findIndex(t => trackKey(t) === key); }
 
-// ---------- IndexedDB ----------
 const IDB_NAME = 'mp_user_tracks';
 const IDB_STORE = 'tracks';
 
@@ -126,7 +123,6 @@ async function idbDelete(id) {
   });
 }
 
-// ---------- загрузка ----------
 async function loadPlaylist() {
   try {
     const res = await fetch(BASE + 'playlist.json');
@@ -136,7 +132,7 @@ async function loadPlaylist() {
       title: item.title || item.file,
       artist: item.artist || 'Неизвестный',
       album: item.album || '',
-      url: BASE + item.file,
+      url: item.file.startsWith('http') ? item.file : BASE + item.file,
       duration: 0,
       cover: null,
     }));
@@ -163,7 +159,6 @@ function measureDurations() {
   });
 }
 
-// ---------- теги ----------
 function readTags() {
   if (typeof jsmediatags === 'undefined') return;
   tracks.forEach(t => {
@@ -189,7 +184,6 @@ function readTags() {
   });
 }
 
-// ---------- пользовательские треки ----------
 async function loadUserTracks() {
   userTracks = await idbGetAll();
   userTracksMeta = [];
@@ -298,7 +292,6 @@ addInput.addEventListener('change', async (e) => {
   await loadUserTracks();
 });
 
-// ---------- состояние ----------
 function restoreState() {
   const savedKey = localStorage.getItem(LS.current);
   if (savedKey) {
@@ -327,7 +320,6 @@ function saveCurrentState() {
   }
 }
 
-// ---------- видимый список ----------
 function getVisibleTracks() {
   let list = tracks;
   if (currentTab === 'library') list = list.filter(t => library.has(trackKey(t)));
@@ -348,7 +340,6 @@ function getVisibleTracks() {
   return list;
 }
 
-// ---------- рендер ----------
 function render() {
   renderTracks();
   renderRecommendations();
@@ -453,7 +444,6 @@ function toggleSave(track) {
   render();
 }
 
-// ---------- рекомендации ----------
 function renderRecommendations() {
   if (currentTab === 'add' || history.length === 0 || tracks.length < 2) {
     recsEl.hidden = true;
@@ -488,7 +478,6 @@ function renderRecommendations() {
   });
 }
 
-// ---------- очередь ----------
 function buildQueue(visibleTracks, startTrack) {
   queue = visibleTracks.map(t => tracks.indexOf(t));
   queuePos = queue.indexOf(tracks.indexOf(startTrack));
@@ -575,7 +564,6 @@ function prevTrack() {
   if (queuePos > 0) playQueuePos(queuePos - 1);
 }
 
-// ---------- repeat / shuffle ----------
 function updateRepeatBtn() {
   repeatBtn.classList.toggle('active', repeatMode !== 'off');
   repeatBtn.textContent = repeatMode === 'one' ? '🔂' : '🔁';
@@ -602,7 +590,6 @@ shuffleBtn.addEventListener('click', () => {
   }
 });
 
-// ---------- управление ----------
 playPauseBtn.addEventListener('click', () => {
   if (audio.paused) audio.play();
   else audio.pause();
@@ -637,7 +624,6 @@ progress.addEventListener('input', () => {
 });
 window.addEventListener('beforeunload', saveCurrentState);
 
-// ---------- Media Session ----------
 function updateMediaSession(track) {
   if (!('mediaSession' in navigator)) return;
   navigator.mediaSession.metadata = new MediaMetadata({
@@ -655,7 +641,6 @@ function updateMediaSession(track) {
   });
 }
 
-// ---------- вкладки / поиск ----------
 tabs.forEach(tab => {
   tab.addEventListener('click', () => {
     tabs.forEach(t => t.classList.remove('active'));
@@ -675,7 +660,6 @@ searchInput.addEventListener('input', () => {
   searchDebounce = setTimeout(renderTracks, 150);
 });
 
-// ---------- клавиатура ----------
 document.addEventListener('keydown', (e) => {
   if (document.activeElement === searchInput) return;
   if (e.code === 'Space') { e.preventDefault(); playPauseBtn.click(); }
@@ -683,7 +667,6 @@ document.addEventListener('keydown', (e) => {
   if (e.code === 'ArrowLeft') { audio.currentTime -= 5; }
 });
 
-// ---------- таймер сна ----------
 const SLEEP_OPTIONS = [15, 30, 45, 60, 90];
 sleepBtn.addEventListener('click', () => {
   if (sleepTimer) {
@@ -714,7 +697,6 @@ sleepBtn.addEventListener('click', () => {
   }, 1000);
 });
 
-// ---------- PWA ----------
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
