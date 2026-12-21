@@ -403,6 +403,20 @@ body {
   background: #3a3a3a;
 }
 
+.volume-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume-icon {
+  font-size: 14px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+}
+
 .controls {
   display: flex;
   justify-content: center;
