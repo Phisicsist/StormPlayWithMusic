@@ -1,4 +1,4 @@
-const CACHE = 'mp-shell-v1';
+const CACHE = 'mp-shell-v2';
 const SHELL = ['./', './index.html', './style.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {
@@ -17,9 +17,8 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  // Кешируем оболочку; аудио и playlist.json — всегда из сети
   if (e.request.method !== 'GET') return;
-  if (url.pathname.endsWith('.json') || url.pathname.startsWith('/music/')) return;
+  if (url.pathname.endsWith('.json') || url.pathname.includes('/music/') || url.hostname === 'github.com') return;
 
   e.respondWith(
     caches.match(e.request).then(cached =>
