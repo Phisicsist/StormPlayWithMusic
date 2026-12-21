@@ -42,7 +42,6 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* Вкладки — горизонтальная прокрутка без полосы */
 .tabs {
   display: flex;
   padding: 0 16px;
@@ -106,7 +105,6 @@ body {
   border-color: #555;
 }
 
-/* Контент — прокрутка без полосы */
 .content {
   flex: 1;
   overflow-y: auto;
@@ -232,7 +230,6 @@ body {
   padding: 24px 16px;
 }
 
-/* Добавление треков */
 .add-section {
   padding: 16px;
 }
@@ -301,7 +298,6 @@ body {
   background: var(--surface);
 }
 
-/* Плеер */
 .player {
   position: fixed;
   left: 0;
