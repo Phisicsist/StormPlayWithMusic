@@ -10,6 +10,7 @@ const npTitle = document.getElementById('np-title');
 const npArtist = document.getElementById('np-artist');
 const coverEl = document.getElementById('cover');
 const progress = document.getElementById('progress');
+const volume = document.getElementById('volume');
 const timeCurrent = document.getElementById('time-current');
 const timeTotal = document.getElementById('time-total');
 const playPauseBtn = document.getElementById('play-pause');
@@ -33,6 +34,7 @@ const LS = {
   position: 'mp_position',
   shuffle: 'mp_shuffle',
   repeat: 'mp_repeat',
+  volume: 'mp_volume',
 };
 
 let tracks = [];
@@ -700,5 +702,13 @@ sleepBtn.addEventListener('click', () => {
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+volume.value = localStorage.getItem(LS.volume) ?? '100';
+audio.volume = volume.value / 100;
+
+volume.addEventListener('input', () => {
+  audio.volume = volume.value / 100;
+  localStorage.setItem(LS.volume, volume.value);
+});
 
 loadPlaylist();
