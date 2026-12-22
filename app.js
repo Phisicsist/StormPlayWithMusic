@@ -166,6 +166,10 @@ function readTags() {
   tracks.forEach(t => {
     if (t._tagsRead) return;
     t._tagsRead = true;
+
+    // не читаем теги у внешних ссылок (CORS у GitHub Releases)
+    if (t.url.startsWith('http') && !t.url.startsWith(location.origin)) return;
+
     jsmediatags.read(t.url, {
       onSuccess: (tag) => {
         const tags = tag.tags || {};
