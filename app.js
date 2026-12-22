@@ -167,7 +167,7 @@ function readTags() {
     if (t._tagsRead) return;
     t._tagsRead = true;
 
-    // не читаем теги у внешних ссылок (CORS у GitHub Releases)
+    // Пропускаем внешние ссылки (GitHub Releases блокирует CORS)
     if (t.url.startsWith('http') && !t.url.startsWith(location.origin)) return;
 
     jsmediatags.read(t.url, {
