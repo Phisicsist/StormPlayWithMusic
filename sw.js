@@ -1,4 +1,4 @@
-const CACHE = 'music-shell-v2';
+const CACHE = 'music-shell-v1';
 const SHELL = ['./', './index.html', './style.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {
@@ -23,10 +23,10 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
 
-  // Пропускаем всё, что не с нашего домена (GitHub Releases, CDN, etc.)
+  // Не трогаем чужие домены (GitHub Releases, CDN)
   if (url.hostname !== location.hostname) return;
 
-  // Пропускаем json и музыку
+  // Не кешируем json и музыку
   if (url.pathname.endsWith('.json') || url.pathname.includes('/music/')) return;
 
   e.respondWith(
